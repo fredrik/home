@@ -6,16 +6,7 @@ For dotfiles context, read `~/DOTFILES.md`.
 
 ## Code Directory
 
-All source code lives in `~/code/` with this structure:
-
-| Path | Purpose | Remote |
-|------|---------|--------|
-| `knowit/{project}` | Work projects | `github.com/{employer-org}/{project}` |
-| `fredrik/{project}` | Personal projects | `github.com/fredrik/{project}` |
-| `sandbox/{project}` | Experiments, POC, scratch | Local (may graduate to `fredrik/` or `knowit/`) |
-| `upstream/{owner}/{project}` | Third-party code | `github.com/{owner}/{project}` |
-
-When cloning, place repos according to this convention. Read `~/code/CLAUDE.md` for details.
+All source code lives in `~/code/`. Read `~/code/CLAUDE.md` for the layout before cloning or creating a repo there.
 
 When Claude generates one-off scripts, put them in `~/code/sandbox/scripts-by-claude`. Two rules apply every time, from whichever project the session runs in:
 
