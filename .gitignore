@@ -111,6 +111,7 @@ Mail/
 .llama-app/
 .npm/
 .pi/
+.pomodoro/
 .psql_history
 .python_history
 .sqlite_history
