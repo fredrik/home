@@ -1,5 +1,102 @@
+# Herdr configuration.
+#
+# Every key and its default: `herdr --default-config`
+# Validate after editing:    `herdr config check`
+# Apply to a running server: `herdr server reload-config` (or prefix+shift+r)
+
 onboarding = false
 
 [theme]
+# Matches Ghostty's "Gruvbox Dark Hard".
 name = "gruvbox"
 auto_switch = false
+
+# Keys -------------------------------------------------------------------------
+#
+# The prefix stays ctrl+b, and every default prefix binding still works
+# (prefix+? lists them). The direct chords below need no prefix. The first
+# group is the same set as the shared bindings in ~/.config/rex/init.lua.
+#
+# alt chords rely on `macos-option-as-alt = true` in the Ghostty config.
+# alt+left and alt+right are left alone: zsh uses them to move by word.
+
+[keys]
+# Same as Rex and zellij.
+focus_pane_left = ["prefix+h", "alt+h"]
+focus_pane_down = ["prefix+j", "alt+j"]
+focus_pane_up = ["prefix+k", "alt+k"]
+focus_pane_right = ["prefix+l", "alt+l"]
+split_vertical = ["prefix+v", "alt+n"]
+move_tab_previous = "alt+i"
+move_tab_next = "alt+o"
+
+# Tabs by number on alt, agents by number on ctrl (below).
+switch_tab = ["prefix+1..9", "alt+1..9"]
+
+# Herdr only. With shift, h/l step through tabs and j/k through workspaces.
+previous_tab = ["prefix+p", "alt+shift+h"]
+next_tab = ["prefix+n", "alt+shift+l"]
+previous_workspace = "alt+shift+k"
+next_workspace = "alt+shift+j"
+
+# Agents, in the order the sidebar lists them.
+focus_agent = "ctrl+1..9"
+next_agent = "prefix+a"
+previous_agent = "prefix+shift+a"
+
+# Lists the repo's existing worktrees and opens one as a grouped workspace.
+# Worktrees are created with git in {project}/.worktrees/{branch}, not with
+# Herdr's new_worktree (prefix+shift+g), which puts them in ~/.herdr/worktrees.
+open_worktree = "prefix+shift+o"
+
+[[keys.command]]
+key = "alt+g"
+type = "popup"
+command = "lazygit"
+description = "lazygit"
+width = "90%"
+height = "90%"
+
+[[keys.command]]
+key = "prefix+t"
+type = "popup"
+command = "exec \"${SHELL:-sh}\""
+description = "scratch terminal"
+width = "80%"
+height = "80%"
+
+# UI ---------------------------------------------------------------------------
+
+[ui]
+# Tell agent states apart by shape as well as color.
+status_indicators = "symbols"
+
+# Name the agent in the border of each split pane.
+show_agent_labels_on_pane_borders = true
+
+# New tabs open immediately. Rename one with prefix+shift+t.
+prompt_new_tab_name = false
+
+# Ghostty's tab title. Herdr swallows the titles zsh sets inside a pane, so
+# this passes the focused pane's title back out.
+window_title = "{workspace} · {terminal_title}"
+
+# Shows ZOOM at the right of the tab bar while a pane is zoomed.
+tab_bar_right = [{ type = "zoom" }]
+
+# Claude Code sets its terminal title to the topic of the session. Show it in
+# the sidebar, so several Claude sessions can be told apart.
+[ui.sidebar.agents.rows_by_agent]
+claude = [
+  ["state_icon", "machine", "workspace", "tab"],
+  ["terminal_title_stripped"],
+  ["agent"],
+]
+
+# Notifications ----------------------------------------------------------------
+
+# A macOS notification when an agent in a background tab finishes or needs
+# input. Sent through terminal-notifier (Homebrew), so clicking it brings
+# Ghostty forward. Use "herdr" for toasts inside Herdr only, "off" for none.
+[ui.toast]
+delivery = "system"

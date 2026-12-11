@@ -20,6 +20,7 @@ Dotfiles repository. Root: `~/`
 - `.config/zellij/config.kdl` - Zellij multiplexer
 - `.config/tmux/tmux.conf` - tmux multiplexer
 - `.config/rex/init.lua` - Rex multiplexer (key bindings and modes, migrated from Zellij)
+- `.config/herdr/config.toml` - Herdr agent multiplexer (direct chords matching Rex, sidebar, notifications)
 - `.config/pomo/pomo.yaml` - Pomodoro timer
 - `.config/bat/config`, `.config/glow/glow.yml` - bat and glow (cat/markdown rendering)
 - `.config/direnv/direnv.toml` - direnv (quiet logging)
